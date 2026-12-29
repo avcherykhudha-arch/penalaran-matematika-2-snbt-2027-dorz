@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@property --energy-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@layer base {
+  :root {
+    --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #f4f7fc;
+    color: #0f172a;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Signature animated mechanical light / energy outline (ultra-lightweight compositor beams) */
+@keyframes energy-sweep-x {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(360%);
+  }
+}
+
+@keyframes energy-sweep-x-rev {
+  0% {
+    transform: translateX(360%);
+  }
+  100% {
+    transform: translateX(-120%);
+  }
+}
+
+.energy-frame {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 2px;
+  overflow: hidden;
+  background-image: linear-gradient(
+    135deg,
+    var(--energy-c1, #2563eb),
+    var(--energy-c2, #06b6d4),
+    var(--energy-c3, #bae6fd),
+    var(--energy-c4, #0ea5e9)
+  );
+  box-shadow: 0 8px 24px -16px var(--energy-glow, rgba(37, 99, 235, 0.36));
+}
+
+.energy-beam-top,
+.energy-beam-bottom {
+  position: absolute;
+  left: 0;
+  width: 32%;
+  height: 3px;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.95),
+    var(--energy-spark, #38bdf8),
+    transparent
+  );
+  opacity: 0.92;
+}
+
+.energy-beam-top {
+  top: 0;
+  animation: energy-sweep-x var(--energy-dur, 4.8s) linear infinite;
+}
+
+.energy-beam-bottom {
+  bottom: 0;
+  animation: energy-sweep-x-rev var(--energy-dur, 5.4s) linear infinite;
+}
+
+.energy-frame-stimulus {
+  --energy-c1: #0057ff;
+  --energy-c2: #00c2ff;
+  --energy-c3: #93c5fd;
+  --energy-c4: #0284c7;
+  --energy-spark: #7dd3fc;
+  --energy-glow: rgba(0, 87, 255, 0.38);
+  --energy-dur: 5.5s;
+}
+
+.energy-frame-question {
+  --energy-c1: #0057ff;
+  --energy-c2: #14b8a6;
+  --energy-c3: #fbbf24;
+  --energy-c4: #38bdf8;
+  --energy-spark: #fde68a;
+  --energy-glow: rgba(14, 165, 233, 0.3);
+  --energy-dur: 4.8s;
+}
+
+.energy-frame-formal {
+  --energy-c1: #1d4ed8;
+  --energy-c2: #60a5fa;
+  --energy-c3: #c7d2fe;
+  --energy-c4: #4f46e5;
+  --energy-spark: #a5b4fc;
+  --energy-glow: rgba(79, 70, 229, 0.25);
+  --energy-dur: 5.8s;
+}
+
+.energy-frame-kilat {
+  --energy-c1: #059669;
+  --energy-c2: #10b981;
+  --energy-c3: #fde68a;
+  --energy-c4: #f59e0b;
+  --energy-spark: #6ee7b7;
+  --energy-glow: rgba(16, 185, 129, 0.25);
+  --energy-dur: 4.6s;
+}
+
+.energy-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1.25rem - 2px);
+  background-color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .energy-beam-top,
+  .energy-beam-bottom {
+    animation: none;
+    display: none;
+  }
+}
+
+/* Crisp KaTeX alignment inside Indonesian prose */
+.katex {
+  font-size: 1.04em;
+  color: inherit;
+}
+
+.katex-display {
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+/* Subtle dot-grid architectural paper surface */
+.math-grid-surface {
+  background-color: #f8fbff;
+  background-image:
+    linear-gradient(to right, rgba(0, 87, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 87, 255, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Clean custom scrollbars for wide stimulus tables/maps on mobile */
+.slim-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.slim-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 999px;
+}
+.slim-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+.slim-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
